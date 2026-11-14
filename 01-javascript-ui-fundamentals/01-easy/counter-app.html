@@ -1,0 +1,124 @@
+<!--  
+    Counter App:
+    Build a counter with increment, decrement, and reset buttons.
+
+    Requirements:
+        - Display the current count, initially 0.
+        - Increase the count by clicking +.
+        - Decrease the count by clicking -.
+        - Reset the count to 0.
+
+    Concepts: DOM manipulation, events, variables
+ -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <title> Counter App | Frontend Machine Coding</title>
+    <style>
+        .main {
+            height: 100vh;
+        }
+        .counter-app {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="main container d-flex justify-content-center align-items-center">
+        <div class="counter-app">
+            <h1>Counter App</h1>
+
+            <p class="mx-3 my-auto fw-bolder fs-3" id="val">0</p>
+            <div class="btns d-flex justify-content-center align-items-center gap-2 mt-3">
+                <button class="btn btn-success" id="incrementBtn">Increment(+)</button>
+                <button class="btn btn-danger" id="decrementBtn">decrement(-)</button>
+                <button class="btn btn-primary" id="resetBtn" onclick="resetFun()">Reset(0)</button>
+            </div>
+        </div>
+    </section>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script>
+        let val = document.getElementById("val");
+        let incrementBtn = document.getElementById("incrementBtn");
+        let decrementBtn = document.getElementById("decrementBtn");
+        // let resetBtn = document.getElementById("resetBtn");
+
+        function updateDecrementBtn() {
+            // Why use Number()? Because innerText returns text, and we want to compare it as a number.
+            // Number() converts the text "5" into the number 5.
+            let value = Number(val.innerText);
+            decrementBtn.disabled = value <= 0;
+            decrementBtn.classList.toggle("disabled", value <= 0);
+        }
+
+        incrementBtn.addEventListener("click", function() {
+            let value = Number(val.innerText);
+            val.innerText = value + 1;
+            updateDecrementBtn();
+        });
+
+        decrementBtn.addEventListener("click", function() {
+            let value = Number(val.innerText);
+            if (value > 0) {
+                val.innerText = value - 1;
+            }
+            updateDecrementBtn();
+        });
+
+        function resetFun() {
+            val.innerText = 0;
+            updateDecrementBtn();
+        }
+
+        // Set the initial button state
+        updateDecrementBtn();
+    </script>
+
+    <!-- <script>
+        
+        let count = 0;
+
+        const val = document.getElementById("val");
+        const incrementBtn = document.getElementById("incrementBtn");
+        const decrementBtn = document.getElementById("decrementBtn");
+        const resetBtn = document.getElementById("resetBtn");
+
+        // Update the UI and button state
+        function updateUI() {
+            val.innerText = count;
+            decrementBtn.disabled = count <= 0;
+        }
+
+        // Increment
+        incrementBtn.addEventListener("click", function () {
+            count++;
+            updateUI();
+        });
+
+        // Decrement
+        decrementBtn.addEventListener("click", function () {
+            if (count > 0) {
+                count--;
+            }
+
+            updateUI();
+        });
+
+        // Reset
+        resetBtn.addEventListener("click", function () {
+            count = 0;
+            updateUI();
+        });
+
+        // Initialize the UI
+        updateUI();
+
+    </script> -->
+</body>
+</html>
