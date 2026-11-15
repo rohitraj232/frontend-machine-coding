@@ -1,0 +1,72 @@
+<!--  
+    Color Changer:
+    Create a page where users can change the background color by clicking buttons.
+
+    Requirements:
+        - Display a simple webpage with a background.
+        - Add buttons for Red, Green, Blue, and Yellow.
+        - Change the background when a button is clicked.
+        - Add a Reset button to restore the default color.
+
+    Concepts: event listeners, CSS manipulation, functions.
+ -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <title>Color Changer | Frontend Machine Coding</title>
+    <style>
+        .main {
+            height: 100vh;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="main container m-5 rounded d-flex justify-content-center align-items-center">
+
+        <div class="container-btns text-center">
+            <h3>Choose Background Color From Below:</h3>
+            <div class="btns">
+                <button type="button" class="btn btn-primary" id="blue">Blue</button>
+                <button type="button" class="btn btn-success" id="green">Green</button>
+                <button type="button" class="btn btn-danger" id="red">Red</button>
+                <button type="button" class="btn btn-warning me-3" id="yellow">Yellow</button>
+                <button type="button" class="btn btn-info" id="reset">Reset</button>
+            </div>
+        </div>
+
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <script>
+        const mainContainer = document.querySelector(".main");
+        const btn = document.querySelectorAll(".btn");
+
+        function changeBackgroundColor(color) {
+            mainContainer.style.backgroundColor = color;
+        }
+
+        btn.forEach((button) => {
+            button.addEventListener("click", () => {
+                const clickedBtn = button.id;
+                changeBackgroundColor(clickedBtn);
+            });
+        });
+
+        let resetBtn = document.querySelector("#reset");
+        resetBtn.addEventListener("click", () => {
+            mainContainer.style.backgroundColor = "#fff";
+        });
+    </script>
+</body>
+
+</html>
