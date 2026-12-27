@@ -1,0 +1,126 @@
+<!-- 
+    Age Calculator:
+    Create an app that calculates a person's age based on their date of birth.
+
+    Requirements:
+        - Add a date-of-birth input field.
+        - Add a Calculate Age button.
+        - Display the person's age in years.
+        - Prevent users from selecting a future date.
+        - Display a message if the date of birth is missing.
+
+    Concepts: JavaScript Date, date comparison, form validation, conditionals.
+ -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <title> Age Calculator | Frontend Machine Coding </title>
+    <style>
+        .main {
+            height: 100vh;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="main container d-flex justify-content-center align-items-center">
+        <section class="main container d-flex justify-content-center align-items-center">
+            <div class="age-calculator-card text-center p-4 rounded shadow">
+                <h2 class="mb-2"> Age Calculator </h2>
+                <p class="text-muted mb-4"> Enter your date of birth to calculate your age. </p>
+
+                <div class="mb-3 text-start">
+                    <label for="dateOfBirth" class="form-label"> Date of Birth </label>
+                    <input type="date" class="form-control" id="dateOfBirth">
+                </div>
+
+                <button type="button" class="btn btn-primary w-100" id="calculateAge"> Calculate Age </button>
+
+                <div class="result mt-4" id="result">
+                    <h5 id="ageResult"></h5>
+                    <p class="text-danger mb-0" id="errorMessage"></p>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+    <script>
+        // Select HTML elements
+        const dob = document.querySelector("#dateOfBirth");
+        const calculateAgeBtn = document.querySelector("#calculateAge");
+        const ageResult = document.querySelector("#ageResult");
+        const errorMessage = document.querySelector("#errorMessage");
+
+        // Set maximum selectable date to today
+        const today = new Date();
+        const todayString = [
+            today.getFullYear(),
+            String(today.getMonth() + 1).padStart(2, "0"),
+            String(today.getDate()).padStart(2, "0")
+        ].join("-");
+
+        dob.max = todayString;
+
+        // Calculate age on button click
+        calculateAgeBtn.addEventListener("click", () => {
+
+            const dobValue = dob.value;
+
+            // Check empty input
+            if (dobValue === "") {
+                errorMessage.textContent = "Please select your date of birth.";
+                ageResult.textContent = "";
+                return;
+            }
+
+            // Convert DOB into Date object
+            const birthDate = new Date(dobValue + "T00:00:00");
+            const currentDate = new Date();
+
+            // Check future date
+            if (birthDate > currentDate) {
+                errorMessage.textContent = "Date of birth cannot be in the future.";
+                ageResult.textContent = "";
+                return;
+            }
+
+            // Calculate initial age
+            let age = currentDate.getFullYear() - birthDate.getFullYear();
+
+            // Get birth month and current month
+            const birthMonth = birthDate.getMonth();
+            const currentMonth = currentDate.getMonth();
+
+            // Get birth day and current day
+            const birthDay = birthDate.getDate();
+            const currentDay = currentDate.getDate();
+
+            // Adjust age if birthday has not occurred yet this year
+            if (
+                currentMonth < birthMonth ||
+                (currentMonth === birthMonth && currentDay < birthDay)
+            ) {
+                age--;
+            }
+
+            // Display result
+            errorMessage.textContent = "";
+            ageResult.textContent = `Your age is ${age} years.`;
+
+        });
+    </script>
+</body>
+
+</html>
