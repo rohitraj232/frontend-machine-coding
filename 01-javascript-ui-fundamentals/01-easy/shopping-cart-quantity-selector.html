@@ -1,0 +1,173 @@
+<!--  
+    Shopping Cart Quantity Selector:
+    Create a product quantity selector similar to one used on shopping websites.
+
+    Requirements:
+        - Display a product name and price.
+        - Add Plus and Minus buttons.
+        - Display the selected quantity.
+        - Prevent the quantity from going below 1.
+        - Calculate and display the total price based on the quantity.
+
+    Concepts: variables, arithmetic, event handling, DOM updates.
+ -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <title>Shopping Cart Quantity Selector | Frontend Machine Coding</title>
+
+    <style>
+        .main {
+            min-height: 100vh;
+            background-color: #f5f6fa;
+        }
+
+        .cart-card {
+            width: 100%;
+            max-width: 450px;
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .product-title {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .product-price {
+            font-size: 18px;
+            color: #198754;
+            font-weight: 600;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .quantity-value {
+            min-width: 50px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .total-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: #212529;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="main container d-flex justify-content-center align-items-center">
+
+        <div class="cart-card">
+
+            <h4 class="mb-4 text-center">Shopping Cart</h4>
+
+            <!-- Product Details -->
+            <div class="mb-4">
+                <h5 class="product-title" id="productName">
+                    Wireless Headphones
+                </h5>
+
+                <p class="text-muted mb-1">
+                    Product Price
+                </p>
+
+                <p class="product-price mb-0">
+                    ₹<span id="productPrice">1499</span>
+                </p>
+            </div>
+
+            <hr>
+
+            <!-- Quantity Selector -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h6 class="mb-0">Quantity</h6>
+
+                <div class="d-flex align-items-center gap-2">
+
+                    <button class="btn btn-outline-danger quantity-btn" id="minusBtn" type="button">
+                        -
+                    </button>
+
+                    <span class="quantity-value" id="quantity">
+                        1
+                    </span>
+
+                    <button class="btn btn-outline-success quantity-btn" id="plusBtn" type="button">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <!-- Total Price -->
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Total Price</h5>
+
+                <p class="total-price mb-0">
+                    ₹<span id="totalPrice">1499</span>
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // You write your JavaScript here!
+        const minusBtn = document.querySelector("#minusBtn");
+        const plusBtn = document.querySelector("#plusBtn");
+        const quantityValue = document.querySelector("#quantity");
+        const totalPrice = document.querySelector("#totalPrice");
+
+        let quantity = 1;
+        let productPrice = 1499;
+
+        // Plus Button
+        plusBtn.addEventListener("click", () => {
+            quantity++;
+
+            quantityValue.textContent = quantity;
+            totalPrice.textContent = quantity * productPrice;
+        });
+
+        // Minus Button
+        minusBtn.addEventListener("click", () => {
+            if (quantity > 1) {
+                quantity--;
+
+                quantityValue.textContent = quantity;
+                totalPrice.textContent = quantity * productPrice;
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>
